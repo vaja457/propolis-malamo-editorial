@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>გმადლობთ | პროპოლისის მალამო („ფუტკრის ძალა“)</title>
+  <link rel="shortcut icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800&family=Noto+Serif+Georgian:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/done.css">
+</head>
+<body>
+  <main class="thankyou-card">
+    <div class="status-icon" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+
+    <img class="bought" src="img/product.webp" alt="პროპოლისის მალამო — ფუტკრის ძალა">
+    <h1 class="thank-you">გმადლობთ!</h1>
+    <p class="operator">
+      თქვენი შეკვეთა მიღებულია.<br>
+      ჩვენი მენეჯერი მალევე დაგიკავშირდებათ დეტალების დასაზუსტებლად.
+    </p>
+
+    <div class="order-summary" id="summary-box" style="display:none;">
+      <p id="row-name" style="display:none;"><span>სახელი:</span><strong id="val-name"></strong></p>
+      <p id="row-phone" style="display:none;"><span>ტელეფონი:</span><strong id="val-phone"></strong></p>
+      <p><span>პროდუქტი:</span><strong>პროპოლისის მალამო („ფუტკრის ძალა“)</strong></p>
+      <p><span>გადახდა:</span><strong>მხოლოდ ხელზე მიღებისას</strong></p>
+    </div>
+
+    <a class="back-btn" href="index.html">მთავარ გვერდზე დაბრუნება</a>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var name = (params.get('name') || '').trim();
+      var phone = (params.get('phone') || '').trim();
+      if (name || phone) {
+        document.getElementById('summary-box').style.display = 'block';
+        if (name) {
+          document.getElementById('row-name').style.display = 'flex';
+          document.getElementById('val-name').textContent = name;
+        }
+        if (phone) {
+          document.getElementById('row-phone').style.display = 'flex';
+          document.getElementById('val-phone').textContent = phone;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
